@@ -2,6 +2,7 @@
 
 ## Included
 - Existing single-page PXS Coin frontend, now placed in `public/index.html`.
+- Reference-matched PXS registration artwork, dashboard hero artwork, and optimized official coin logo in `public/assets/`.
 - Node.js backend with an optional Supabase-backed API mode.
 - Existing SQLite API retained as a local compatibility mode if Supabase environment variables are absent.
 - Render blueprint and `.env.example`.
