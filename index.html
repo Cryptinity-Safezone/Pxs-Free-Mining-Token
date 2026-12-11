@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020b08">
+<meta name="description" content="PXS Coin pre-launch rewards. Mine, earn daily bonuses and invite friends.">
+<title>PXS COIN | PAX SILICA</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--line:#145d3b;--line-hi:#1f9a5c;--green:#20ff78;--lime:#a7ff36;--muted:#8ba99b;--white:#f2fff8;--panel:#071511d9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--white);font:15px/1.5 Inter,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 50% -20%,#0a3c26,#03110c 40%,#020605 80%) fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#00ff6a0f 1px,transparent 1px),linear-gradient(90deg,#00ff6a0f 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:linear-gradient(#000,transparent 75%);mask-image:linear-gradient(#000,transparent 75%)}
+button,input{font:inherit}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 0 28px #00ff6a1f,inset 0 0 18px #00ff6a08;backdrop-filter:blur(12px)}
+h1,h2{margin:0;font-style:italic;letter-spacing:2px;text-shadow:0 0 12px #a6ffd1}
+.btn{width:100%;max-width:320px;margin:auto;display:block;border:0;border-radius:14px;padding:14px;font-weight:800;letter-spacing:1px;color:#02140b;background:linear-gradient(180deg,#5dff9b,#14c95c);box-shadow:0 0 22px #20ff7880;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.small{max-width:180px;margin:0;padding:10px}
+.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #20ff7877}100%{box-shadow:0 0 0 16px #20ff7800}}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:8px 0;display:block;margin:6px auto 0}
+.link:hover{color:var(--green)}
+.link-inline{background:none;border:0;color:var(--green);font-weight:700;cursor:pointer;padding:0}
+.coin{display:block;width:min(260px,60vw);aspect-ratio:1;margin:0 auto 12px;border-radius:50%;filter:drop-shadow(0 0 30px #20ff78aa);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotateY(14deg)}}
+.center{text-align:center}
+.big{font-size:44px;font-weight:900;text-shadow:0 0 18px #20ff78}
+.brand{margin:0;font-size:clamp(38px,5vw,62px);font-weight:900;letter-spacing:4px;background:linear-gradient(#fff,#9fb8ad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--lime);letter-spacing:6px;font-weight:800}
+
+/* ---------- Auth (register / login) ---------- */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;max-width:1180px;margin:auto;padding:24px}
+.hero-title{margin-top:10px}
+.hero-sub{font-size:18px;margin:10px 0 0}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:26px}
+.chips div{text-align:center;font-size:12px;padding:14px 6px;border:1px solid var(--line);border-radius:14px;background:#04140e;color:var(--muted)}
+.chips b{display:block;font-size:22px}
+.phone{border:2px solid var(--line-hi);border-radius:26px;padding:26px 24px;background:#04100ce6;box-shadow:0 0 40px #00ff6a33,inset 0 0 24px #00ff6a10}
+.card-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.card-head img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 16px #00ff78}
+.card-head .t1{font-weight:900;font-style:italic;letter-spacing:2px;font-size:22px}
+.card-head .t2{color:var(--green);letter-spacing:4px;font-weight:800;font-size:13px}
+.card-tag{color:var(--muted);font-size:13px;text-align:center;margin:10px 0 14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.seg button{flex:1;padding:12px;border:0;background:transparent;color:var(--muted);cursor:pointer;font-weight:700}
+.seg button.on{background:linear-gradient(90deg,#0b3826,#168a50);color:var(--green)}
+.field{position:relative;display:flex;align-items:center;margin:8px 0;border:1px solid #1a6744;border-radius:12px;background:#041109;padding-left:12px;transition:border-color .2s,box-shadow .2s}
+.field:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #20ff7833}
+.field .ico{width:22px;text-align:center;opacity:.85;flex:none}
+.field input{flex:1;width:auto;min-width:0;border:0;margin:0;padding:13px 10px;background:transparent;color:var(--white);box-shadow:none}
+.field input:focus{outline:none;box-shadow:none;border:0}
+.field .tick{color:var(--green);opacity:0;padding-right:12px;transition:opacity .2s;font-weight:900}
+.field.ok .tick{opacity:1}
+.eye{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 12px;font-size:16px;flex:none}
+input{width:100%}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:14px 0 4px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.social{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.social button{padding:11px 4px;border-radius:12px;background:#04140e;color:var(--white);border:1px solid var(--line);cursor:pointer;font-size:12px}
+.social button:disabled{opacity:.45;cursor:not-allowed}
+.foot{text-align:center;margin:14px 0 0;color:var(--muted);font-size:14px}
+
+/* ---------- App shell ---------- */
+.top{position:sticky;top:10px;z-index:10;margin:12px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #157a4c;border-radius:18px;background:#03100de8;backdrop-filter:blur(14px);box-shadow:0 0 28px #00ff6a18}
+.brandsm{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px;font-style:italic;flex:none}
+.brandsm img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 14px #00ff78}
+.nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.nav button{background:transparent;border:1px solid transparent;color:#d9eee3;padding:9px 14px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.nav button.on{background:#0b3826;border-color:#168a50;color:var(--green);box-shadow:0 0 14px #00ff6a30}
+.nav i{font-style:normal;margin-right:6px}
+.tools{display:flex;gap:10px;align-items:center;flex:none}
+.icon-btn,.avatar{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#04140e;color:var(--white);cursor:pointer;display:grid;place-items:center;font-size:18px}
+.avatar{background:linear-gradient(#0b3826,#168a50);font-weight:900;color:var(--green);border-color:#168a50}
+main{max-width:1100px;margin:auto;padding:8px 16px 120px;display:grid;gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat b{display:block;font-size:26px;color:var(--green);text-shadow:0 0 12px #20ff78}
+.note{font-size:13px;color:var(--muted);border-left:2px solid var(--line);padding-left:12px;margin-top:14px}
+.note-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.copyrow{display:flex;gap:8px;align-items:center}
+.copyrow input{margin:6px 0}
+.copyrow .btn{max-width:140px;padding:12px;margin:6px 0}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin:14px 0}
+.bars i{flex:1;height:var(--h);border-radius:6px 6px 0 0;background:linear-gradient(#a7ff36,#0f7a3c);box-shadow:0 0 10px #20ff7866;animation:grow 1.4s ease-out both}
+@keyframes grow{from{height:4px}}
+.ring{display:block;width:230px;height:230px;margin:auto}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:#0d2a1d}
+.ring .fg{stroke:url(#g);stroke-linecap:round;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 8px #20ff78)}
+
+/* ---------- Dashboard (matches the dashboard design) ---------- */
+.hub{display:grid;grid-template-columns:270px 1fr 290px;gap:18px;align-items:stretch}
+.eco h2{font-size:18px}
+.eco p{font-size:14px;margin:10px 0 14px}
+.eco-menu{display:grid;gap:8px}
+.eco-menu button{display:flex;align-items:center;gap:12px;width:100%;background:#04140e;border:1px solid var(--line);color:var(--white);padding:12px 14px;border-radius:12px;cursor:pointer;text-align:left}
+.eco-menu button:hover{border-color:var(--green)}
+.eco-menu i{font-style:normal;font-size:18px;width:24px;text-align:center}
+.hero-center{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:440px;overflow:hidden;padding:24px}
+.hero-center::before{content:"";position:absolute;width:520px;height:520px;max-width:120%;border-radius:50%;background:radial-gradient(circle,#20ff7833,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hero-coin{position:relative;width:min(300px,62vw);filter:drop-shadow(0 0 40px #20ff78aa);animation:float 5s ease-in-out infinite;margin-bottom:6px}
+.pad{position:relative;width:min(380px,80%);height:56px;margin-top:-8px;border-radius:50%;background:radial-gradient(ellipse,#20ff7899,transparent 70%);filter:blur(4px)}
+.hero-center .big{position:relative}
+.free{display:flex;flex-direction:column;text-align:center}
+.free .pick{font-size:44px;margin:0 auto 6px}
+.free h2{font-size:18px}
+.free .bars{height:120px;margin:16px 0 18px}
+.free .btn{margin:auto}
+.small-note{font-size:13px;margin:12px 0 0}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border:1px solid var(--line-hi);border-radius:18px;padding:14px;background:#03100de6;box-shadow:0 0 24px #00ff6a22}
+.features div{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:#d9eee3;padding:6px}
+.features div+div{border-left:1px solid var(--line)}
+.features i{font-style:normal;font-size:22px;color:var(--green)}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);max-width:90vw;background:#06261a;border:1px solid var(--green);padding:12px 18px;border-radius:14px;box-shadow:0 0 22px #20ff7866;z-index:30}
+
+@media (max-width:980px){
+  .hub{grid-template-columns:1fr 1fr}
+  .hero-center{grid-column:1/-1;order:-1}
+  .eco{display:none}
+}
+@media (max-width:760px){
+  .auth{grid-template-columns:1fr;padding:18px}
+  .chips{grid-template-columns:repeat(3,1fr)}
+  .top{top:0;margin:0;border-radius:0 0 18px 18px;backdrop-filter:none;background:#03100df5}
+  .brandsm span,.tools{display:none}
+  .nav{position:fixed;left:10px;right:10px;bottom:10px;justify-content:space-around;flex-wrap:nowrap;padding:8px;z-index:15;background:#03100ef2;border:1px solid #157a4c;border-radius:18px;box-shadow:0 0 28px #00ff6a30}
+  .nav button{display:flex;flex-direction:column;align-items:center;font-size:12px;padding:8px 4px;flex:1}
+  .nav i{font-size:18px;margin:0}
+  .hub{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .ring{width:200px;height:200px}
+  .features{grid-template-columns:1fr 1fr}
+  .features div:nth-child(3){border-left:0}
+  .features div:nth-child(n+3){border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+}
+</style>
+</head>
+<body>
+<noscript><p class="center muted" style="padding:24px">PXS Coin needs JavaScript to run.</p></noscript>
+
+<section id="auth" class="auth">
+  <div class="center">
+    <img class="coin" src="logo.png" alt="PXS Coin">
+    <h1 class="brand">PXS COIN</h1>
+    <div class="tag hero-title">PAX SILICA</div>
+    <p class="muted hero-sub">Join the PXS Ecosystem &middot; Mine &middot; Earn &middot; Grow Together</p>
+    <p class="muted" style="font-size:14px;margin:8px 0 0">Pre-launch rewards &middot; Launch date March 17, 2027</p>
+    <div class="chips">
+      <div><b>⛏️</b>Free Mining</div><div><b>🎁</b>Daily Rewards</div><div><b>👥</b>Invite Friends</div><div><b>👛</b>Secure Wallet</div><div><b>🌐</b>Global</div>
+    </div>
+  </div>
+
+  <form id="authForm" class="phone">
+    <div class="card-head">
+      <img src="logo.png" alt="">
+      <div><div class="t1">PXS COIN</div><div class="t2">PAX SILICA</div></div>
+    </div>
+    <div class="card-tag">Secure &middot; Decentralized &middot; For a Better Tomorrow</div>
+
+    <div class="seg" id="seg" role="tablist">
+      <button type="button" class="on" data-m="register" onclick="setMode('register')">Register</button>
+      <button type="button" data-m="login" onclick="setMode('login')">Log In</button>
+    </div>
+
+    <label class="field" id="wUser"><span class="ico">👤</span><input name="username" id="fUser" placeholder="Username" autocomplete="username" maxlength="20"><span class="tick">✓</span></label>
+    <label class="field" id="wEmail"><span class="ico">✉️</span><input name="email" type="email" id="fEmail" placeholder="Email address" maxlength="254" autocomplete="email"><span class="tick">✓</span></label>
+    <label class="field" id="wPw"><span class="ico">🔒</span><input name="password" type="password" id="fPw" placeholder="Password" minlength="8" maxlength="128" autocomplete="new-password"><button type="button" class="eye" aria-label="Show password" onclick="togglePw(this)">👁</button></label>
+    <label class="field" id="wConfirm"><span class="ico">🔒</span><input name="confirm" type="password" id="fConfirm" placeholder="Confirm password" maxlength="128" autocomplete="new-password"><button type="button" class="eye" aria-label="Show password" onclick="togglePw(this)">👁</button><span class="tick">✓</span></label>
+    <label class="field" id="wRef"><span class="ico">👥</span><input name="referral" id="fRef" placeholder="Referral code (optional)" maxlength="20" autocomplete="off"></label>
+
+    <button class="btn pulse" id="submitBtn" type="submit" style="margin-top:12px">Create Account</button>
+    <button type="button" class="link hidden" id="forgotLink" onclick="setMode('forgot')">Forgot password?</button>
+    <button type="button" class="link hidden" id="backLink" onclick="setMode('login')">Back to log in</button>
+
+    <div class="divider" id="divider">OR</div>
+    <div class="social" id="social">
+      <button type="button" disabled title="Coming soon">G&nbsp;Google</button>
+      <button type="button" disabled title="Coming soon">✈️&nbsp;Telegram</button>
+      <button type="button" disabled title="Coming soon">👛&nbsp;Wallet</button>
+    </div>
+    <p class="foot" id="footLine"></p>
+  </form>
+</section>
+
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="brandsm"><img src="logo.png" alt=""><span>PXS COIN</span></div>
+    <nav class="nav">
+      <button data-t="dash" onclick="show('dash')"><i>🏠</i>Dashboard</button>
+      <button data-t="mine" onclick="show('mine')"><i>⛏️</i>Mining</button>
+      <button data-t="rewards" onclick="show('rewards')"><i>🎁</i>Rewards</button>
+      <button data-t="wallet" onclick="show('wallet')"><i>👛</i>Wallet</button>
+      <button data-t="settings" onclick="show('settings')"><i>⚙️</i>Settings</button>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" aria-label="Notifications" onclick="toast('No new notifications')">🔔</button>
+      <button class="avatar" id="avatar" aria-label="Account" onclick="show('settings')">?</button>
+    </div>
+  </header>
+  <main id="page"></main>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7ff36"/><stop offset="1" stop-color="#20ff78"/></linearGradient></defs></svg>
+
+<script>
+const DAY_MS = 864e5;
+const S = { token: localStorage.getItem('pxs') || '', user: null, config: {}, tab: 'dash', mode: 'register',
+            busy: false, pending: false, rewardsReady: null, resetToken: '' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const hours = u => (u.miningSince ? Math.min((Date.now() - u.miningSince) / 36e5, S.config.maxHours) : 0);
+const total = () => S.user.balance + hours(S.user) * S.config.rate;
+const daysLeft = () => Math.max(0, Math.ceil((new Date(S.config.launchDate + 'T00:00:00Z') - Date.now()) / DAY_MS));
+const fmtDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const refLink = () => `${location.origin}/?ref=${encodeURIComponent(S.user.username)}`;
+
+// Form fields: wrapper (for show/hide and the check mark) and input
+const WRAP = { username: $('wUser'), email: $('wEmail'), password: $('wPw'), confirm: $('wConfirm'), referral: $('wRef') };
+const INPUT = { username: $('fUser'), email: $('fEmail'), password: $('fPw'), confirm: $('fConfirm'), referral: $('fRef') };
+
+// Which fields each mode shows, and which of those are required
+const MODES = {
+  register: { show: ['username', 'email', 'password', 'confirm', 'referral'], required: ['username', 'email', 'password', 'confirm'], submit: 'Create Account', seg: 'register' },
+  login:    { show: ['username', 'password'], required: ['username', 'password'], submit: 'Log In', seg: 'login' },
+  forgot:   { show: ['email'], required: ['email'], submit: 'Send reset link', seg: null },
+  reset:    { show: ['password', 'confirm'], required: ['password', 'confirm'], submit: 'Set new password', seg: null }
+};
+// Only these fields are sent for each mode (confirm is checked in the browser only)
+const BODY_FIELDS = { register: ['username', 'email', 'password', 'referral'], login: ['username', 'password'], forgot: ['email'], reset: ['password'] };
+
+// Live check marks
+const VALID = {
+  username: v => /^[a-z0-9_]{3,20}$/i.test(v),
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+  password: v => v.length >= 8,
+  confirm: v => v.length > 0 && v === INPUT.password.value
+};
+for (const k of ['username', 'email', 'password', 'confirm']) {
+  INPUT[k].addEventListener('input', () => {
+    WRAP[k].classList.toggle('ok', VALID[k](INPUT[k].value));
+    if (k === 'password') WRAP.confirm.classList.toggle('ok', VALID.confirm(INPUT.confirm.value));
+  });
+}
+
+function togglePw(btn) {
+  const input = btn.parentElement.querySelector('input');
+  const reveal = input.type === 'password';
+  input.type = reveal ? 'text' : 'password';
+  btn.textContent = reveal ? '🙈' : '👁';
+  btn.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+}
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.add('hidden'), 3200);
+}
+
+async function api(path, body) {
+  let r;
+  try {
+    r = await fetch('/api' + path, {
+      method: body ? 'POST' : 'GET',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + S.token },
+      body: body ? JSON.stringify(body) : undefined
+    });
+  } catch {
+    throw new Error('Connection problem. Check your network and try again.');
+  }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    // Session expired while logged in: go back to the login screen.
+    if (r.status === 401 && S.user && path !== '/logout') { localStorage.removeItem('pxs'); location.reload(); }
+    const err = new Error(d.error || 'Request failed');
+    err.status = r.status;
+    throw err;
+  }
+  return d;
+}
+
+function setMode(m) {
+  S.mode = m;
+  const cfg = MODES[m];
+  document.querySelectorAll('.seg button').forEach(b => {
+    const on = b.dataset.m === cfg.seg;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on);
+  });
+  for (const name of Object.keys(INPUT)) {
+    const on = cfg.show.includes(name);
+    WRAP[name].classList.toggle('hidden', !on);
+    INPUT[name].required = on && cfg.required.includes(name);   // a required hidden field would block submit
+  }
+  $('fPw').minLength = (m === 'register' || m === 'reset') ? 8 : 0;   // login accepts any stored password
+  $('fPw').placeholder = m === 'reset' ? 'New password' : 'Password';
+  $('fConfirm').placeholder = m === 'reset' ? 'Confirm new password' : 'Confirm password';
+  $('fPw').autocomplete = m === 'login' ? 'current-password' : 'new-password';
+  $('submitBtn').textContent = cfg.submit;
+  $('seg').classList.toggle('hidden', !cfg.seg);
+  $('forgotLink').classList.toggle('hidden', m !== 'login');
+  $('backLink').classList.toggle('hidden', m !== 'forgot');
+  const plain = m === 'forgot' || m === 'reset';
+  $('social').classList.toggle('hidden', plain);
+  $('divider').classList.toggle('hidden', plain);
+  $('footLine').innerHTML = m === 'register'
+    ? 'Already have an account? <button type="button" class="link-inline" onclick="setMode(\'login\')">Log In</button>'
+    : m === 'login'
+      ? 'New here? <button type="button" class="link-inline" onclick="setMode(\'register\')">Register</button>'
+      : '';
+}
+
+function setBusy(on) {
+  S.busy = on;
+  $('submitBtn').disabled = on;
+}
+
+const pick = (f, keys) => Object.fromEntries(keys.map(k => [k, f[k] || '']));
+
+$('authForm').onsubmit = async e => {
+  e.preventDefault();
+  if (S.busy) return;
+  const f = Object.fromEntries(new FormData(e.target));
+  const m = S.mode;
+  if ((m === 'register' || m === 'reset') && f.password !== f.confirm) {
+    toast('Passwords do not match');
+    return;
+  }
+  setBusy(true);
+  try {
+    if (m === 'forgot') {
+      await api('/forgot', { email: f.email });
+      toast('If that email is registered, a reset link is on its way.');
+      setMode('login');
+      return;
+    }
+    if (m === 'reset') {
+      await api('/reset', { token: S.resetToken, password: f.password });
+      S.resetToken = '';
+      toast('Password updated. Please log in.');
+      setMode('login');
+      return;
+    }
+    start(await api(m === 'register' ? '/register' : '/login', pick(f, BODY_FIELDS[m])));
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    setBusy(false);
+  }
+};
+
+function start(d) {
+  S.token = d.token || S.token;
+  S.user = d.user; S.config = d.config;
+  localStorage.setItem('pxs', S.token);
+  $('avatar').textContent = S.user.username.charAt(0).toUpperCase();
+  $('auth').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  show('dash');
+}
+
+async function logout() {
+  try { if (S.token) await api('/logout', {}); } catch { /* clear locally anyway */ }
+  localStorage.removeItem('pxs');
+  location.reload();
+}
+
+async function resendVerify() {
+  try {
+    await api('/resend-verification', {});
+    toast('Verification email sent 📧');
+  } catch (e) { toast(e.message); }
+}
+
+function show(tab) {
+  S.tab = tab;
+  document.querySelectorAll('.nav button').forEach(b => {
+    const on = b.dataset.t === tab;
+    b.classList.toggle('on', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  const banner = S.user && !S.user.emailVerified ? `
+    <section class="glass note-row">
+      <span>Verify your email to unlock referral rewards.</span>
+      <button class="btn ghost small" onclick="resendVerify()">Resend email</button>
+    </section>` : '';
+  $('page').innerHTML = banner + VIEWS[tab]();
+  tick();
+}
+
+// Live counter and ring, refreshed every second while mining
+function tick() {
+  if (!S.user) return;
+  const live = $('live'); if (live) live.textContent = total().toFixed(2);
+  const arc = $('arc'); if (arc) arc.style.strokeDashoffset = 2 * Math.PI * 52 * (1 - hours(S.user) / S.config.maxHours);
+  // Re-render Rewards once the daily cooldown ends, so the button enables without a reload
+  if (S.tab === 'rewards' && S.rewardsReady === false && Date.now() - S.user.lastDaily >= DAY_MS) show('rewards');
+}
+setInterval(tick, 1000);
+
+const VIEWS = {
+  dash: () => {
+    const u = S.user, on = !!u.miningSince;
+    const bars = Array.from({ length: 16 }, (_, i) =>
+      `<i style="--h:${40 + Math.abs(Math.sin(i * 1.7)) * 90}px;animation-delay:${i * 0.04}s"></i>`).join('');
+    return `
+    <section class="hub">
+      <aside class="glass eco">
+        <h2>PXS ECOSYSTEM</h2>
+        <p class="muted">A decentralized network for a better tomorrow.</p>
+        <nav class="eco-menu">
+          <button onclick="show('mine')"><i>⛏️</i>Mining</button>
+          <button onclick="show('rewards')"><i>🎁</i>Rewards</button>
+          <button onclick="show('wallet')"><i>👛</i>Wallet</button>
+          <button onclick="toast('Community channels launch soon')"><i>🌐</i>Global Community</button>
+        </nav>
+      </aside>
+
+      <section class="glass hero-center">
+        <img class="hero-coin" src="logo.png" alt="PXS Coin">
+        <div class="pad" aria-hidden="true"></div>
+        <div class="muted">Welcome back, <b style="color:var(--white)">@${esc(u.username)}</b></div>
+        <div class="big"><span id="live">0.00</span> <small style="font-size:16px">PXS</small></div>
+        <p class="muted small-note">Node <b style="color:${on ? '#20ff78' : '#ff7b7b'}">${on ? 'MINING' : 'IDLE'}</b> &middot; Launch in <b style="color:var(--white)">${daysLeft()}</b> days (${fmtDate(S.config.launchDate)})</p>
+      </section>
+
+      <aside class="glass free">
+        <div class="pick" aria-hidden="true">⛏️</div>
+        <h2>FREE MINING</h2>
+        <p class="muted">Start mining PXS today!</p>
+        <div class="bars" aria-hidden="true">${bars}</div>
+        <button class="btn ${on ? 'ghost' : 'pulse'}" onclick="toggleMine()">${on ? 'Stop &amp; Collect' : '▶ Start Mining'}</button>
+        <p class="muted small-note">${S.config.rate} PXS/hr &middot; Referrals: ${u.referrals}</p>
+      </aside>
+    </section>
+
+    <section class="features">
+      <div><i>🛡️</i>Secure &amp; Transparent</div>
+      <div><i>🔗</i>Decentralized Network</div>
+      <div><i>🌐</i>Global Access</div>
+      <div><i>⚡</i>Fast &amp; Efficient</div>
+    </section>`;
+  },
+
+  mine: () => {
+    const on = !!S.user.miningSince;
+    return `
+    <section class="glass center">
+      <h2>Mining Node</h2>
+      <p class="muted">${S.config.rate} PXS per hour &middot; collects up to ${S.config.maxHours}h</p>
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="bg" cx="60" cy="60" r="52"/>
+        <circle id="arc" class="fg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/>
+      </svg>
+      <div class="big" id="live">0.00</div>
+      <p class="muted" style="margin-bottom:18px">PXS ${on ? 'mining now' : 'ready to start'}</p>
+      <button class="btn ${on ? 'ghost' : 'pulse'}" onclick="toggleMine()">${on ? 'Stop &amp; Collect' : '▶ Start Mining'}</button>
+    </section>`;
+  },
+
+  rewards: () => {
+    const left = S.user.lastDaily ? DAY_MS - (Date.now() - S.user.lastDaily) : 0, ready = left <= 0;
+    S.rewardsReady = ready;
+    return `
+    <section class="glass center">
+      <h2>Daily Reward</h2>
+      <p class="muted">+${S.config.dailyBonus} PXS every 24 hours</p>
+      <button class="btn ${ready ? 'pulse' : 'ghost'}" onclick="claimDaily()" ${ready ? '' : 'disabled'}>${ready ? '🎁 Claim Bonus' : 'Next in ' + Math.ceil(left / 36e5) + 'h'}</button>
+    </section>
+    <section class="glass">
+      <h2 style="font-size:16px">Invite Friends</h2>
+      <p class="muted">You earn ${S.config.referralBonus} PXS when a friend verifies their email and collects at least ${S.config.referralMinPxs} PXS from mining.</p>
+      <div class="copyrow">
+        <input readonly value="${esc(refLink())}" onclick="this.select()" aria-label="Your referral link">
+        <button class="btn ghost" onclick="copyLink()">Copy</button>
+      </div>
+      <p class="muted">Friends joined: <b style="color:#20ff78">${S.user.referrals}</b></p>
+    </section>`;
+  },
+
+  wallet: () => `
+    <section class="glass">
+      <div class="muted">Pre-launch reward balance</div>
+      <div class="big" id="live">0.00</div>
+      <p class="muted">Account ID: <code>PXS-${esc(S.user.username).toUpperCase()}</code></p>
+      <p class="note">Pre-launch reward balance. It is not a token yet, has no cash value, and nothing is guaranteed. Launch date: ${fmtDate(S.config.launchDate)}.</p>
+    </section>`,
+
+  settings: () => `
+    <section class="glass">
+      <h2 style="font-size:16px">Account</h2>
+      <p class="muted">Username: <b style="color:var(--white)">${esc(S.user.username)}</b></p>
+      <p class="muted">Email: <b style="color:var(--white)">${esc(S.user.email)}</b> ${S.user.emailVerified ? '<span style="color:#20ff78">verified</span>' : '<span style="color:#ffb35c">not verified</span>'}</p>
+      <button class="btn ghost" style="margin-top:12px" onclick="logout()">Log out</button>
+    </section>`
+};
+
+async function copyLink() {
+  try {
+    await navigator.clipboard.writeText(refLink());
+    toast('Referral link copied 🔗');
+  } catch {
+    toast('Copy failed. Select the link and copy it manually.');
+  }
+}
+
+async function toggleMine() {
+  if (S.pending) return;   // a double tap must not start and immediately stop mining
+  S.pending = true;
+  try {
+    const d = await api('/mine', {});
+    S.user = d.user;
+    toast(d.user.miningSince ? 'Mining started ⛏️' : `Collected ${d.collected} PXS ✅`);
+    show(S.tab);
+  } catch (e) { toast(e.message); }
+  finally { S.pending = false; }
+}
+
+async function claimDaily() {
+  if (S.pending) return;
+  S.pending = true;
+  try {
+    const d = await api('/daily', {});
+    S.user = d.user;
+    toast(`+${S.config.dailyBonus} PXS claimed 🎁`);
+    show('rewards');
+  } catch (e) { toast(e.message); }
+  finally { S.pending = false; }
+}
+
+// Init: read links from emails (?ref, ?verify, ?reset), then restore the session
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const verifyToken = params.get('verify');
+  const resetToken = params.get('reset');
+  INPUT.referral.value = params.get('ref') || '';
+  history.replaceState(null, '', location.pathname);   // keep tokens out of the address bar and history
+  setMode('register');
+
+  if (resetToken) { S.resetToken = resetToken; setMode('reset'); }
+
+  if (verifyToken) {
+    try { await api('/verify', { token: verifyToken }); toast('Email verified ✅'); }
+    catch (err) { toast(err.message); }
+  }
+
+  if (S.token) {
+    try { start(await api('/me')); }
+    catch (err) {
+      if (err.status === 401) localStorage.removeItem('pxs');   // expired session: show login
+      else toast(err.message);
+    }
+  }
+})();
+</script>
+</body>
+</html>

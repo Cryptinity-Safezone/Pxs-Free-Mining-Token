@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+pxs.sqlite
+pxs.sqlite-shm
+pxs.sqlite-wal
+data.json
+data.json.migrated
+node_modules/
+.DS_Store
